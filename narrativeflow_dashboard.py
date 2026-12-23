@@ -4,6 +4,7 @@ import sqlite3
 import pandas as pd
 import streamlit as st
 import altair as alt
+from research_intelligence import render_research_intelligence
 
 BASE = Path(__file__).resolve().parent
 DB = BASE / "health.db"
@@ -95,7 +96,7 @@ def scope(records, links, prefix, keyword=False):
 st.sidebar.title("NarrativeFlow Health")
 page = st.sidebar.radio("Explore", [
     "Research overview", "Publication explorer", "ML classification",
-    "YouTube explorer", "Pipeline health"
+    "Research intelligence", "YouTube explorer", "Pipeline health"
 ])
 st.sidebar.button("Reload database")
 st.sidebar.caption("Local SQLite · live records only · read-only")
@@ -170,6 +171,9 @@ elif page == "Publication explorer":
     st.metric("Matching publications", f"{len(selected):,}")
     explorer(selected, pub_links)
     st.caption("Search-derived categories are not expert-reviewed labels.")
+
+elif page == "Research intelligence":
+    render_research_intelligence()
 
 elif page == "ML classification":
     st.caption("Multi-label topic prediction using titles and abstracts")
